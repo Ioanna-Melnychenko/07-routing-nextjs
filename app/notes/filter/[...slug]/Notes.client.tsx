@@ -11,14 +11,20 @@ import { useDebouncedCallback } from 'use-debounce';
 import NoteList from '@/components/NoteList/NoteList';
 import { fetchNotes } from '@/lib/api';
 
-function NotesClient() {
+interface NotesClientProps {
+  tag: string;
+}
+
+function NotesClient({ tag }: NotesClientProps) {
   const [page, setPage] = useState(1);
   const [searchValue, setSearchValue] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-
+  const queryKey = tag
+    ? ['notes', { page, searchValue, tag }]
+    : ['notes', { page, searchValue }];
   const { data, isSuccess } = useQuery({
-    queryKey: ['notes', { page, searchValue }],
-    queryFn: () => fetchNotes(page, searchValue),
+    queryKey,
+    queryFn: () => fetchNotes(page, searchValue, tag),
     placeholderData: keepPreviousData,
     refetchOnMount: false,
   });

@@ -10,11 +10,16 @@ interface FetchNotesResponse {
     totalPages: number;
 }
 
-export async function fetchNotes(page: number, searchQuery: string) {
-    const params = {
+export async function fetchNotes(page: number, searchQuery: string, tag: string) {
+    const params = tag ? {
         search: searchQuery,
         page,
         perPage: 12,
+        tag
+    } : {
+        search: searchQuery,
+        page,
+        perPage: 12, 
     }
 
     const res = await axios.get<FetchNotesResponse>("/notes", { params })
